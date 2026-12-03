@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-mode="adults">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumo — IELTS &amp; English AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- TOP NAVBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand" id="brandBtn" title="На главную">
+          <span class="brand-logo" id="brandLogo">L</span>
+          <span class="brand-text">
+            <span class="brand-title">Lumo <span class="brand-ai">AI</span></span>
+            <span class="brand-sub" id="brandSubtitle">IELTS Pro Studio</span>
+          </span>
+        </button>
+
+        <!-- Age Mode Toggle -->
+        <div class="age-toggle" role="group" aria-label="Режим обучения">
+          <button class="age-btn active" data-age="adults" id="btnModeAdults">
+            <span class="age-icon">🎓</span>
+            <span>Взрослые <small>IELTS Pro</small></span>
+          </button>
+          <button class="age-btn" data-age="kids" id="btnModeKids">
+            <span class="age-icon">🦊</span>
+            <span>Дети <small>Kids &amp; Teens</small></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Skill Navigation -->
+      <nav class="main-nav" aria-label="Разделы обучения">
+        <button class="nav-tab active" data-tab="dashboard">
+          <span class="nav-ico">📊</span><span>Прогресс</span>
+        </button>
+        <button class="nav-tab" data-tab="reading">
+          <span class="nav-ico">📖</span><span>Reading</span>
+        </button>
+        <button class="nav-tab" data-tab="listening">
+          <span class="nav-ico">🎧</span><span>Listening</span>
+        </button>
+        <button class="nav-tab" data-tab="writing">
+          <span class="nav-ico">✍️</span><span>Writing</span>
+        </button>
+        <button class="nav-tab" data-tab="speaking">
+          <span class="nav-ico">🎙️</span><span>Speaking</span>
+        </button>
+        <button class="nav-tab" data-tab="vocab">
+          <span class="nav-ico">🃏</span><span>Словарь</span>
+          <span class="nav-badge" id="vocabCountBadge">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="topbar-right">
+        <div class="streak-pill" title="Серия дней без пропусков">
+          <span>🔥</span>
+          <strong id="streakValue">7</strong>
+          <span class="hide-sm">дн.</span>
+        </div>
+        <div class="goal-pill" title="Ежедневная цель">
+          <span>🎯</span>
+          <strong id="dailyGoalText">20/30м</strong>
+        </div>
+        <div class="stars-pill kids-only" title="Звёзды и награды">
+          <span>⭐</span>
+          <strong id="starsValue">140</strong>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" title="Переключить тему (Светлая / Тёмная)" aria-label="Переключить тему">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="ai-toggle-btn" id="aiDrawerToggle" title="Открыть / скрыть ИИ-наставника">
+          <span class="pulse-dot"></span>
+          <span>🤖 ИИ-репетитор</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Kids Mascot Banner (visible in Kids mode) -->
+    <div class="kids-banner kids-only" id="kidsBanner">
+      <div class="mascot-avatar">🦊</div>
+      <div class="mascot-speech">
+        <strong id="mascotName">Луи, твой ИИ-друг:</strong>
+        <span id="mascotQuote">Привет! Сегодня супер-день для 5-минутного приключения в английском! Выбери игру или нажми на меня в чате! ✨</span>
+      </div>
+      <div class="kids-badges-strip" id="kidsBadgesMini">
+        <span class="kid-badge" title="Первые шаги">🌟 Старт</span>
+        <span class="kid-badge" title="Знаток слов">📚 Книголюб</span>
+        <span class="kid-badge locked" id="badgeListener" title="Пройди Listening">🎧 Супер-слух</span>
+      </div>
+    </div>
+
+    <!-- MAIN WORKSPACE + PERSISTENT AI SIDEBAR -->
+    <div class="workspace-layout">
+      <main class="main-content" id="mainContent">
+
+        <!-- ==================== TAB 0: DASHBOARD ==================== -->
+        <section class="tab-panel active" id="tab-dashboard">
+          <div class="dashboard-hero card">
+            <div class="hero-copy">
+              <div class="hero-kicker" id="dashKicker">IELTS ACADEMIC &amp; GENERAL TRAINING</div>
+              <h1 id="dashTitle">Твой персональный путь к Band 8.0+</h1>
+              <p id="dashDesc">Отслеживай прогресс по каждому из 4 навыков, закрывай слабые места с умным ИИ-наставником и закрепляй лексику в интерактивных карточках.</p>
+              <div class="hero-metrics">
+                <div class="metric-box">
+                  <span class="metric-label" id="overallScoreLabel">Текущий Band</span>
+                  <span class="metric-val" id="overallScoreVal">6.8</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Цель дня</span>
+                  <span class="metric-val" id="dashGoalVal">20 / 30 мин</span>
+                  <div class="mini-progress"><div class="mini-progress-fill" id="dashGoalBar" style="width:67%"></div></div>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Изучено слов</span>
+                  <span class="metric-val" id="dashWordsVal">12</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Streak</span>
+                  <span class="metric-val">🔥 <span id="dashStreakVal">7</span> дн.</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-radar">
+              <div class="radar-header">
+                <span id="radarTitle">Баланс навыков (IELTS Band)</span>
+                <span class="radar-sub" id="radarTarget">Цель: 7.5</span>
+              </div>
+              <div id="radarChartContainer" class="radar-svg-wrap"></div>
+            </div>
+          </div>
+
+          <!-- AI Weak-Spot Recommendation Banner -->
+          <div class="ai-reco-card card" id="aiRecoCard">
+            <div class="reco-left">
+              <div class="reco-badge">🤖 Рекомендация ИИ на основе анализа</div>
+              <h3 id="recoTitle">Твой Writing отстает (6.0) — пора прокачать связки и структуру</h3>
+              <p id="recoBody">Анализ последних работ показывает, что в эссе не хватает сложных союзов (concessive clauses) и академических коллокаций. Пройди 15-минутный тренажёр Task 2 и проверь текст с ИИ.</p>
+            </div>
+            <button class="btn btn-primary" id="recoActionBtn" data-go-tab="writing">Перейти в тренажер →</button>
+          </div>
+
+          <!-- 4 Skill Summary Cards -->
+          <div class="skills-grid" id="dashboardSkillCards"></div>
+
+          <!-- Achievements / Daily Missions -->
+          <div class="card missions-card">
+            <div class="section-head">
+              <h2 id="missionsTitle">Ежедневный план и достижения</h2>
+              <button class="btn btn-ghost btn-sm" id="resetProgressBtn" title="Сбросить локальный прогресс">↺ Сбросить прогресс</button>
+            </div>
+            <div class="missions-grid" id="missionsGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 1: READING ==================== -->
+        <section class="tab-panel" id="tab-reading">
+          <div class="module-toolbar card">
+            <div class="toolbar-left">
+              <h2 id="readingModuleTitle">📖 Reading Studio</h2>
+              <div class="pill-select" id="readingTrackSelect"></div>
+            </div>
+            <div class="toolbar-right">
+              <div class="timer-widget">
+                <span>⏱️</span>
+                <span class="timer-display" id="readingTimer">20:00</span>
+                <button class="btn btn-xs btn-ghost" id="readingTimerToggle">Старт</button>
+                <button class="btn btn-xs btn-ghost" id="readingTimerReset">↺</button>
+              </div>
+              <span class="hint-chip">💡 Выдели или кликни любое слово в тексте для ИИ-перевода</span>
+            </div>
+          </div>
+
+          <div class="split-screen reading-split">
+            <!-- Left: Passage -->
+            <article class="card passage-pane">
+              <div class="passage-meta">
+                <span class="level-tag" id="readingLevelTag">Academic • Band 8.0+</span>
+                <span class="time-tag" id="readingEstTime">~15 мин</span>
+              </div>
+              <h3 class="passage-title" id="readingPassageTitle"></h3>
+              <p class="passage-subtitle" id="readingPassageSubtitle"></p>
+              <div class="passage-body" id="readingPassageBody"></div>
+            </article>
+
+            <!-- Right: Questions + AI Review -->
+            <aside class="card questions-pane">
+              <div class="pane-head">
+                <h4>Вопросы к тексту</h4>
+                <span class="score-pill" id="readingScorePill">Не проверено</span>
+              </div>
+              <div class="questions-list" id="readingQuestionsList"></div>
+              <div class="pane-actions">
+                <button class="btn btn-primary" id="readingCheckBtn">Проверить ответы и получить разбор ИИ</button>
+                <button class="btn btn-ghost" id="readingRetryBtn">Очистить</button>
+              </div>
+              <div class="ai-review-box hidden" id="readingAiReview"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: LISTENING ==================== -->
+        <section class="tab-panel" id="tab-listening">
+          <div class="module-toolbar card">
+            <div class="toolbar-left">
+              <h2 id="listeningModuleTitle">🎧 Listening Lab</h2>
+              <div class="pill-select" id="listeningPartSelect"></div>
+            </div>
+            <div class="toolbar-right">
+              <span class="accent-badge" id="listeningAccentBadge">🇬🇧 British Accent</span>
+              <button class="btn btn-sm btn-outline" id="toggleTranscriptBtn">👁️ Скрыть транскрипт</button>
+            </div>
+          </div>
+
+          <!-- Audio Player Bar -->
+          <div class="card audio-player-card">
+            <div class="player-main">
+              <button class="play-circle-btn" id="audioPlayBtn" aria-label="Воспроизвести / Пауза">▶</button>
+              <div class="player-info">
+                <div class="player-title-row">
+                  <strong id="audioTrackTitle">Part 1: Student Accommodation Inquiry</strong>
+                  <span class="player-time"><span id="audioCurTime">0:00</span> / <span id="audioTotTime">1:15</span></span>
+                </div>
+                <input type="range" id="audioScrubber" class="audio-scrubber" min="0" max="100" value="0" />
+                <div class="player-sub-row">
+                  <span class="player-status" id="audioStatusText">Готово к воспроизведению (Web Speech Audio + синхронизация)</span>
+                  <div class="speed-controls" role="group" aria-label="Скорость воспроизведения">
+                    <button class="speed-btn" data-speed="0.75">0.75x</button>
+                    <button class="speed-btn active" data-speed="1">1.0x</button>
+                    <button class="speed-btn" data-speed="1.25">1.25x</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-screen listening-split">
+            <!-- Left: Interactive Transcript -->
+            <div class="card transcript-pane" id="transcriptPane">
+              <div class="pane-head">
+                <h4>Интерактивный транскрипт</h4>
+                <span class="hint-chip">Нажми на фразу, чтобы прослушать её заново</span>
+              </div>
+              <div class="transcript-lines" id="transcriptLines"></div>
+              <div class="transcript-hidden-overlay hidden" id="transcriptHiddenOverlay">
+                <div class="hidden-state">
+                  <span>🙈</span>
+                  <h4>Субтитры скрыты для режима экзамена</h4>
+                  <p>Слушай аудио и отвечай на вопросы справа. Потом включи транскрипт, чтобы проверить ловушки.</p>
+                  <button class="btn btn-sm btn-primary" id="revealTranscriptBtn">Показать транскрипт</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Questions + AI Accent & Distractor Breakdown -->
+            <div class="card questions-pane">
+              <div class="pane-head">
+                <h4>Задания по аудио</h4>
+                <span class="score-pill" id="listeningScorePill">Не проверено</span>
+              </div>
+              <div class="questions-list" id="listeningQuestionsList"></div>
+              <div class="pane-actions">
+                <button class="btn btn-primary" id="listeningCheckBtn">Проверить ответы</button>
+                <button class="btn btn-outline" id="listeningAiExplainBtn">🤖 Разбор акцента и ловушек</button>
+              </div>
+              <div class="ai-review-box" id="listeningAiBox"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: WRITING ==================== -->
+        <section class="tab-panel" id="tab-writing">
+          <div class="module-toolbar card">
+            <div class="toolbar-left">
+              <h2 id="writingModuleTitle">✍️ Writing Studio</h2>
+              <div class="pill-select" id="writingTaskSelect"></div>
+            </div>
+            <div class="toolbar-right">
+              <div class="word-counter" id="writingWordCounter">
+                Слов: <strong id="wordCountVal">0</strong> / <span id="wordTargetVal">250</span>
+              </div>
+              <div class="timer-widget">
+                <span>⏱️</span>
+                <span class="timer-display" id="writingTimer">40:00</span>
+                <button class="btn btn-xs btn-ghost" id="writingTimerToggle">Старт</button>
+                <button class="btn btn-xs btn-ghost" id="writingTimerReset">↺</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-screen writing-split">
+            <!-- Left: Prompt + Chart/Visual + Editor -->
+            <div class="writing-left-col">
+              <div class="card prompt-card">
+                <div class="passage-meta">
+                  <span class="level-tag" id="writingTypeTag">Task 2 • Opinion Essay</span>
+                  <button class="btn btn-xs btn-ghost" id="writingSampleBtn">✨ Вставить пример ответа</button>
+                </div>
+                <h3 id="writingPromptTitle"></h3>
+                <p id="writingPromptDesc" class="writing-prompt-text"></p>
+                <div id="writingVisualBox" class="writing-visual hidden"></div>
+                <div id="kidsSentenceStarters" class="kids-starters hidden"></div>
+              </div>
+
+              <div class="card editor-card">
+                <div class="editor-tabs">
+                  <button class="editor-tab active" data-view="write" id="tabWriteMode">Редактор текста</button>
+                  <button class="editor-tab" data-view="annotated" id="tabAnnotatedMode">Разметка ошибок ИИ</button>
+                </div>
+                <textarea id="writingTextarea" class="writing-textarea" placeholder="Начни писать свой ответ на английском здесь..."></textarea>
+                <div id="writingAnnotatedView" class="annotated-view hidden"></div>
+                <div class="editor-footer">
+                  <span class="editor-hint" id="writingLiveTip">Совет: используй чёткие абзацы и связки (However, Furthermore, Consequently).</span>
+                  <div class="editor-btns">
+                    <button class="btn btn-ghost btn-sm" id="writingClearBtn">Очистить</button>
+                    <button class="btn btn-primary" id="writingCheckAiBtn">🤖 Проверить с ИИ</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: AI Band Score & C1 Rewrite -->
+            <aside class="card writing-feedback-pane" id="writingFeedbackPane">
+              <div class="pane-head">
+                <h4>Оценка ИИ-экзаменатора</h4>
+                <span class="band-chip" id="writingOverallBand">Ожидание текста</span>
+              </div>
+              <div id="writingCriteriaResults" class="criteria-results">
+                <div class="empty-ai-state">
+                  <span class="empty-ico">📝</span>
+                  <p id="writingEmptyMsg">Напиши текст слева (или нажми «Вставить пример ответа») и нажми <strong>«Проверить с ИИ»</strong>, чтобы получить оценку по 4 критериям IELTS, подсветку ошибок и апгрейд до уровня C1.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: SPEAKING ==================== -->
+        <section class="tab-panel" id="tab-speaking">
+          <div class="module-toolbar card">
+            <div class="toolbar-left">
+              <h2 id="speakingModuleTitle">🎙️ Speaking Simulator</h2>
+              <div class="pill-select" id="speakingPartSelect"></div>
+            </div>
+            <div class="toolbar-right">
+              <label class="switch-inline">
+                <input type="checkbox" id="speakingVoiceOutToggle" checked />
+                <span>🔊 Озвучивать вопросы</span>
+              </label>
+              <button class="btn btn-sm btn-outline" id="speakingNextPromptBtn">🎲 Другой вопрос</button>
+            </div>
+          </div>
+
+          <div class="split-screen speaking-split">
+            <!-- Left: Examiner Card + Dialogue + Mic Visualizer -->
+            <div class="card speaking-stage">
+              <div class="examiner-card">
+                <div class="examiner-avatar" id="examinerAvatar">👩‍🏫</div>
+                <div class="examiner-prompt">
+                  <span class="level-tag" id="speakingPartTag">Part 1 • Introduction</span>
+                  <h3 id="speakingQuestionText"></h3>
+                  <div id="speakingCueCard" class="cue-card hidden"></div>
+                  <div id="speakingPrepBar" class="prep-bar hidden">
+                    <span>⏱️ Подготовка (1 мин) / Выступление:</span>
+                    <strong id="speakingPrepTimer">01:00</strong>
+                    <button class="btn btn-xs btn-primary" id="speakingStartPrepBtn">Старт таймера</button>
+                  </div>
+                </div>
+                <button class="btn btn-xs btn-ghost" id="speakingHearQuestionBtn" title="Прослушать вопрос">🔊</button>
+              </div>
+
+              <!-- Conversation Log -->
+              <div class="speaking-chat-log" id="speakingChatLog"></div>
+
+              <!-- Mic & Wave Visualizer -->
+              <div class="mic-console">
+                <div class="wave-bars" id="speakingWaveBars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="mic-controls-row">
+                  <button class="mic-btn" id="speakingMicBtn" title="Нажать для записи голоса">
+                    <span class="mic-ico">🎙️</span>
+                    <span id="micBtnLabel">Говорить</span>
+                  </button>
+                  <input type="text" id="speakingTextInput" class="speaking-input" placeholder="Или введи ответ текстом (на английском) и нажми Enter..." />
+                  <button class="btn btn-primary" id="speakingSendBtn">Отправить</button>
+                </div>
+                <div class="mic-hint" id="speakingMicStatus">Микрофон готов. Можно говорить вслух (Web Speech) или печатать ответ.</div>
+              </div>
+            </div>
+
+            <!-- Right: AI Coaching (Grammar, Idioms, Band 8+ Templates) -->
+            <aside class="card speaking-coach-pane">
+              <div class="pane-head">
+                <h4>Разбор речи от ИИ</h4>
+                <span class="band-chip" id="speakingBandEst">Готов к оценке</span>
+              </div>
+              <div id="speakingAiCoachBody" class="speaking-coach-body"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: VOCABULARY FLASHCARDS ==================== -->
+        <section class="tab-panel" id="tab-vocab">
+          <div class="module-toolbar card">
+            <div class="toolbar-left">
+              <h2>🃏 Интерактивный словарь (Flashcards)</h2>
+              <div class="pill-select" id="vocabFilterSelect">
+                <button class="pill-btn active" data-vfilter="all">Все слова</button>
+                <button class="pill-btn" data-vfilter="learning">На повторение</button>
+                <button class="pill-btn" data-vfilter="mastered">Выучено</button>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-sm btn-outline" id="vocabAddCustomBtn">+ Добавить слово</button>
+            </div>
+          </div>
+
+          <div class="vocab-layout">
+            <div class="card flashcard-stage">
+              <div class="flashcard-meta">
+                <span id="flashcardCounter">Карточка 1 из 8</span>
+                <span class="level-tag" id="flashcardSourceTag">Reading • C1</span>
+              </div>
+              <div class="flashcard-3d" id="flashcardCard" tabindex="0" title="Нажми, чтобы перевернуть карточку">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <button class="speak-word-btn" id="flashcardSpeakBtn" title="Произнести слово">🔊</button>
+                    <div class="fc-word" id="fcWord">ubiquitous</div>
+                    <div class="fc-phonetic" id="fcPhonetic">/juːˈbɪk.wɪ.təs/</div>
+                    <div class="fc-tap-hint">Нажми на карточку, чтобы увидеть перевод и пример</div>
+                  </div>
+                  <div class="flashcard-back">
+                    <div class="fc-translation" id="fcTranslation">вездесущий, встречающийся повсюду</div>
+                    <div class="fc-definition" id="fcDefinition">Present, appearing, or found everywhere.</div>
+                    <div class="fc-example" id="fcExample">"Smartphones have become ubiquitous in modern classrooms."</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard-controls">
+                <button class="btn btn-ghost" id="fcPrevBtn">← Назад</button>
+                <button class="btn btn-warning" id="fcRepeatBtn">🔄 Повторить</button>
+                <button class="btn btn-success" id="fcKnowBtn">✅ Знаю!</button>
+                <button class="btn btn-ghost" id="fcNextBtn">Далее →</button>
+              </div>
+            </div>
+
+            <div class="card vocab-list-pane">
+              <div class="pane-head">
+                <h4>Твоя коллекция слов</h4>
+                <span id="vocabMasteredStat" class="score-pill">0 выучено</span>
+              </div>
+              <div class="vocab-list" id="vocabListContainer"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ==================== PERSISTENT AI MENTOR SIDEBAR ==================== -->
+      <aside class="ai-sidebar card" id="aiSidebar" aria-label="Умный ИИ-помощник">
+        <div class="ai-sidebar-header">
+          <div class="ai-identity">
+            <div class="ai-avatar-badge" id="aiMentorAvatar">🤖</div>
+            <div>
+              <strong id="aiMentorName">IELTS Mentor AI</strong>
+              <div class="ai-context-badge" id="aiContextBadge">Контекст: Прогресс • Взрослые</div>
+            </div>
+          </div>
+          <button class="btn btn-xs btn-ghost" id="aiCloseBtn" title="Свернуть панель">✕</button>
+        </div>
+
+        <div class="ai-quick-actions">
+          <button class="quick-chip" data-quick="explain_error">🔍 Объясни мою ошибку</button>
+          <button class="quick-chip" data-quick="hint">💡 Дай подсказку</button>
+          <button class="quick-chip" data-quick="paraphrase">✨ Перефразируй (Band 8.5)</button>
+          <button class="quick-chip" data-quick="miniquiz">🎯 Мини-тест по теме</button>
+        </div>
+
+        <div class="ai-messages" id="aiChatMessages"></div>
+
+        <form class="ai-input-form" id="aiChatForm">
+          <input type="text" id="aiChatInput" placeholder="Спроси ИИ о правиле, слове или задании..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary btn-sm">➤</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Floating Word Lookup Popover (Reading / Text Selection) -->
+  <div class="word-popover hidden" id="wordPopover" role="dialog" aria-label="Перевод слова">
+    <div class="wp-head">
+      <div>
+        <strong id="wpWord">word</strong>
+        <span class="wp-pos" id="wpPos">noun</span>
+      </div>
+      <div class="wp-head-btns">
+        <button class="btn btn-xs btn-ghost" id="wpSpeakBtn" title="Озвучить">🔊</button>
+        <button class="btn btn-xs btn-ghost" id="wpCloseBtn">✕</button>
+      </div>
+    </div>
+    <div class="wp-trans" id="wpTranslation">перевод</div>
+    <div class="wp-note" id="wpNote">Объяснение от ИИ</div>
+    <div class="wp-actions">
+      <button class="btn btn-xs btn-primary" id="wpSaveVocabBtn">+ В словарь</button>
+      <button class="btn btn-xs btn-ghost" id="wpAskAiBtn">Спросить ИИ подробнее</button>
+    </div>
+  </div>
+
+  <!-- Add Custom Word Modal -->
+  <div class="modal-backdrop hidden" id="customWordModal">
+    <div class="modal-box card">
+      <div class="pane-head">
+        <h4>Добавить слово в словарь</h4>
+        <button class="btn btn-xs btn-ghost" id="closeCustomWordModal">✕</button>
+      </div>
+      <form id="customWordForm" class="custom-word-form">
+        <label>Слово / Фраза (EN)
+          <input type="text" id="cwWord" required placeholder="e.g. mitigate" />
+        </label>
+        <label>Перевод (RU)
+          <input type="text" id="cwTrans" required placeholder="e.g. смягчать, уменьшать" />
+        </label>
+        <label>Пример предложения
+          <input type="text" id="cwExample" placeholder="e.g. Trees help mitigate urban heat." />
+        </label>
+        <button type="submit" class="btn btn-primary">Сохранить карточку</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
